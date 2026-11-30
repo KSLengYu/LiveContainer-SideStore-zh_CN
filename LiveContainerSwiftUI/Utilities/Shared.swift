@@ -151,6 +151,72 @@ class InputHelper : AlertHelper<String> {
     }
 }
 
+public class LCLanguageManager: ObservableObject {
+    public static let shared = LCLanguageManager()
+    
+    public static var defaultLanguage: String {
+        if let preferred = Locale.preferredLanguages.first, preferred.hasPrefix("zh") {
+            return "zh-Hans"
+        }
+        return "en"
+    }
+    
+    public static func normalizedLanguage(_ raw: String?) -> String {
+        switch raw {
+        case "zh-Hans", "zh-CN", "zh_CN":
+            return "zh-Hans"
+        case "en":
+            return "en"
+        default:
+            return defaultLanguage
+        }
+    }
+    
+    @AppStorage("LCUserLanguage") public var currentLanguage: String = LCLanguageManager.defaultLanguage
+    public let activeLanguage: String
+    @Published public var needsRestart = false
+    
+    private init() {
+        let resolved = Self.normalizedLanguage(UserDefaults.standard.string(forKey: "LCUserLanguage"))
+        if UserDefaults.standard.string(forKey: "LCUserLanguage") != resolved {
+            UserDefaults.standard.set(resolved, forKey: "LCUserLanguage")
+            UserDefaults.standard.synchronize()
+        }
+        self.activeLanguage = resolved
+    }
+    
+    public static let supportedLanguages: [(code: String, name: String)] = [
+        ("zh-Hans", "简体中文"),
+        ("en", "English")
+    ]
+    
+    private var cachedBundle: (String, Bundle?)?
+    
+    public var currentBundle: Bundle? {
+        let lang = activeLanguage
+        if let cached = cachedBundle, cached.0 == lang {
+            return cached.1
+        }
+        
+        var bundle: Bundle? = nil
+        if let path = Bundle.main.path(forResource: lang, ofType: "lproj") {
+            bundle = Bundle(path: path)
+        } else if lang == "zh-Hans", let path = Bundle.main.path(forResource: "zh_CN", ofType: "lproj") {
+            bundle = Bundle(path: path)
+        }
+        cachedBundle = (lang, bundle)
+        return bundle
+    }
+    
+    public func setLanguage(_ code: String) {
+        let resolved = Self.normalizedLanguage(code)
+        currentLanguage = resolved
+        UserDefaults.standard.set([resolved], forKey: "AppleLanguages")
+        UserDefaults.standard.synchronize()
+        needsRestart = (resolved != activeLanguage)
+    }
+}
+
 extension String: @retroactive Error {}
 extension String: @retroactive LocalizedError {
     public var errorDescription: String? { return self }
@@ -163,6 +229,13 @@ extension String: @retroactive LocalizedError {
     }()
     
     var loc: String {
+        if let bundle = LCLanguageManager.shared.currentBundle {
+            let message = bundle.localizedString(forKey: self, value: nil, table: nil)
+            if message != self {
+                return message
+            }
+        }
+        
         let message = NSLocalizedString(self, comment: "")
         if message != self {
             return message
