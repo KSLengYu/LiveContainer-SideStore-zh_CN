@@ -17,12 +17,12 @@
 
 > [!NOTE]
 > **分支说明**：  
-> 本仓库是基于上游 [LiveContainer/LiveContainer](https://github.com/LiveContainer/LiveContainer) 的简体中文分支仓库；合体版内置的中文版 SideStore 来自 [KSLengYu/SideStore-zh_CN (`LiveContainerSupport` 分支)](https://github.com/KSLengYu/SideStore-zh_CN)。
+> 本仓库是基于上游 [LiveContainer/LiveContainer](https://github.com/LiveContainer/LiveContainer) 的简体中文分支仓库（当前同步至上游 `v3.8.16` / commit `8db9124`）；合体版内置的中文版 SideStore 来自 [KSLengYu/SideStore-zh_CN (`LiveContainerSupport` 分支)](https://github.com/KSLengYu/SideStore-zh_CN)。
 
 ## 本分支修改内容
 
 - **LiveContainer 应用内语言切换（重启后生效）**：在 LiveContainer 设置页新增语言选择器（支持 `简体中文` / `English`），切换时不直接改写当前运行界面，而是自动弹出重启确认框并在页面内保留「需要重启应用（点击立即重启）」按钮，确认后自动重启并应用新语言。
-- **SideStore 完整汉化与语言切换**：完整合入 SideStore 简体中文翻译并将字库打包至合体版 `LiveContainer.app` 中；SideStore「设置 → 个性化外观 → 语言」支持在 `简体中文` 与 `English` 间切换，同样在重启后生效并支持自动重开。
+- **SideStore 主要界面简体中文化与语言切换**：合入 SideStore 主要界面简体中文翻译并将字库打包至合体版 `LiveContainer.app` 中；SideStore「设置 → 个性化外观 → 语言」支持在 `简体中文` 与 `English` 间切换，同样在重启后生效并支持自动重开。
 - **Apple ID 登录与异常恢复优化**：默认关闭存在兼容问题的设备端独立 Anisette，并在连续登录失败或遇到 `-80045` 异常时提供恢复弹窗（关闭设备端独立 Anisette 并重置 `adi.pb`）。
 - **自动化打包与 GitHub Actions**：提供 [`scripts/build_local.sh`](./scripts/build_local.sh) 与 [`scripts/package_combined.sh`](./scripts/package_combined.sh)（搭配 [`scripts/merge_strings.py`](./scripts/merge_strings.py)），云端工作流自动编译输出 **`LiveContainer+SideStore.ipa`** 与独立版 **`SideStore-zh_CN.ipa`**（不生成单独版 LiveContainer IPA）并发布至 Releases。
 
@@ -38,7 +38,7 @@
 ## LiveContainer 简介
 
 - **无需真正安装即可运行 iOS 应用**：LiveContainer 是一个运行在 iOS 上的应用容器（并非模拟器或虚拟机）。
-- **突破免费签名数量限制**：仅占用 1 个 App 与 App ID 名额即可在容器内部安装并管理任意数量的应用，并支持同一应用多开与多数据容器隔离。
+- **突破免费签名数量限制**：仅占用 1 个 App 与 App ID 名额即可在容器内部安装并管理多个应用（突破免费账号 3 个应用上限，受设备存储与容器兼容限制），并支持同一应用多开与多数据容器隔离。
 - **JIT 与签名机制**：在 iOS 26 以下版本启用 JIT 后可跳过代码签名直接加载；在无 JIT 模式下会使用 LiveContainer 的签名证书为容器内应用进行本地重签。
 
 > [!CAUTION]

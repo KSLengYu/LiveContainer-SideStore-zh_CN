@@ -17,12 +17,12 @@
 
 > [!NOTE]
 > **Branch Info**:  
-> This repository is a Simplified Chinese branch based on [LiveContainer/LiveContainer](https://github.com/LiveContainer/LiveContainer), bundled with the Chinese SideStore build from [KSLengYu/SideStore-zh_CN (`LiveContainerSupport`)](https://github.com/KSLengYu/SideStore-zh_CN).
+> This repository is a Simplified Chinese branch based on [LiveContainer/LiveContainer](https://github.com/LiveContainer/LiveContainer) (synced to upstream `v3.8.16` / commit `8db9124`), bundled with the Chinese SideStore build from [KSLengYu/SideStore-zh_CN (`LiveContainerSupport`)](https://github.com/KSLengYu/SideStore-zh_CN).
 
 ## What's Changed
 
 - **In-App Language Switching for LiveContainer (Restart Required)**: Added an in-app language picker (`简体中文` / `English`) in LiveContainer Settings. Changes take effect after restart via a prompt alert and an inline restart button that automatically relaunches LiveContainer.
-- **Full Simplified Chinese Localization & Language Switching for SideStore**: Embedded Simplified Chinese translations from [KSLengYu/SideStore-zh_CN](https://github.com/KSLengYu/SideStore-zh_CN) into the combined bundle; SideStore Settings also supports switching between `简体中文` and `English` (effective after restart).
+- **Simplified Chinese Localization & Language Switching for SideStore**: Embedded Simplified Chinese translations from [KSLengYu/SideStore-zh_CN](https://github.com/KSLengYu/SideStore-zh_CN) into the combined bundle; SideStore Settings also supports switching between `简体中文` and `English` (effective after restart).
 - **Apple ID Sign-In & Recovery Improvements**: Improved `-80045` / Anisette compatibility and added a recovery alert after repeated sign-in failures to disable On-Device Anisette and reset `adi.pb`.
 - **Automated Packaging & CI**: Includes [`scripts/build_local.sh`](./scripts/build_local.sh), [`scripts/package_combined.sh`](./scripts/package_combined.sh), and GitHub Actions workflow outputting **`LiveContainer+SideStore.ipa`** and standalone **`SideStore-zh_CN.ipa`** (without standalone LiveContainer IPA).
 
@@ -38,7 +38,7 @@
 # LiveContainer
 
 - LiveContainer is an app launcher (not emulator or hypervisor) that allows you to run iOS apps inside it.
-- Allows you to install unlimited apps (3 app/10 app id free developer account limit does not apply here) with only one app & app id. You can also have multiple versions of an app installed with multiple data containers.
+- Allows you to install multiple apps beyond the 3-app free developer account limit (subject to device storage and container compatibility) with only one app & app id. You can also have multiple versions of an app installed with multiple data containers.
 - (Below iOS 26) When JIT is available, codesign is entirely bypassed, no need to sign your apps before installing. Otherwise, your app will be signed with the same certificate used by LiveContainer.
 
 > [!CAUTION]
